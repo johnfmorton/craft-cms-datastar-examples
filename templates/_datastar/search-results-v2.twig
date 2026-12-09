@@ -28,7 +28,7 @@
     url = new URL(window.location.href);
 
     {% if phrase %}
-    url.searchParams.set("phrase", '{{ phrase }}');
+    url.searchParams.set("phrase", '{{ phrase|e('js') }}');
     {% else %}
     {# Remove the query parameter if the search phrase is empty #}
     url.searchParams.delete('phrase');
@@ -38,5 +38,5 @@
     window.history.pushState({}, '', url);
 
     {# Update the title of the page #}
-    document.title = `Search: {{ phrase }}`;
+    document.title = 'Search: {{ phrase|e('js') }}';
 {% endexecutescript %}

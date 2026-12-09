@@ -39,7 +39,7 @@
     url = new URL(window.location.href);
 
     {% if phrase %}
-        url.searchParams.set('phrase', '{{ phrase }}');
+        url.searchParams.set('phrase', '{{ phrase|e('js') }}');
     {% else %}
         url.searchParams.delete('phrase');
     {% endif %}
@@ -48,6 +48,6 @@
         console.log('Updating window.history with JavaScript');
         window.history.pushState({}, '', url);
         // Update the title of the page
-        document.title = `Search: {{ phrase }}`;
+        document.title = 'Search: {{ phrase|e('js') }}';
     {% endif %}
 {% endexecutescript %}

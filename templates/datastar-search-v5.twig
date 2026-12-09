@@ -29,10 +29,12 @@
     {# Set the initial value of 'phrase' to the query parameter in the URL on page load. #}
     {% set phrase = craft.app.request.getQueryParam('phrase') ?? '' %}
     {% set sections = craft.app.request.getQueryParam('sections') ?? '0' %}
+    {# Only accept the three known values. Anything else from the URL falls back to all sections. #}
+    {% set sections = sections in ['0', '1', '2'] ? sections : '0' %}
 
     {# Include the search form #}
     <div id="container"
-         data-signals='{ "phrase": {{ phrase|json_encode }}, searchCounter: 0, browserHistoryCounter: 0, lastPhrase: "", sections: {{sections}} }'>
+         data-signals="{{ {phrase: phrase, searchCounter: 0, browserHistoryCounter: 0, lastPhrase: '', sections: sections}|json_encode }}">
         <div>
             <fieldset>
                 <legend>Search Sections</legend>

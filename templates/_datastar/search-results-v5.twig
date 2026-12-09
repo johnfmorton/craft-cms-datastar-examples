@@ -64,8 +64,8 @@ You will need to update the section names to match your own Craft site. #}
     url = new URL(window.location.href);
 
     {% if phrase %}
-        url.searchParams.set('phrase', '{{ phrase }}');
-        url.searchParams.set('sections', '{{ signals.sections }}');
+        url.searchParams.set('phrase', '{{ phrase|e('js') }}');
+        url.searchParams.set('sections', '{{ signals.sections|e('js') }}');
     {% else %}
         url.searchParams.delete('phrase');
         url.searchParams.delete('sections');
@@ -75,6 +75,6 @@ You will need to update the section names to match your own Craft site. #}
         console.log('Updating window.history with JavaScript');
         window.history.pushState({}, '', url);
         // Update the title of the page
-        document.title = `Search: {{ phrase }}`;
+        document.title = 'Search: {{ phrase|e('js') }}';
     {% endif %}
 {% endexecutescript %}
